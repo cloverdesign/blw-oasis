@@ -13,6 +13,8 @@ const navItems = [
   { label: "Watch", href: "/watch" },
   { label: "Resources", href: "/resources" },
   { label: "Fellowships", href: "/fellowships" },
+  { label: "Thanksgiving Wall", href: "/thanksgiving" },
+  { label: "Oasis Next", href: "/oasis-next" },
   { label: "Give", href: "/give" },
 ];
 
@@ -50,7 +52,7 @@ export default function Nav() {
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 1024) setIsOpen(false);
+      if (window.innerWidth >= 1280) setIsOpen(false);
     };
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
@@ -105,8 +107,8 @@ export default function Nav() {
           "fixed w-full z-[1001] flex justify-between items-center py-1 px-10",
           "transition-transform duration-300 ease-in-out",
           isScrolled && "bg-background border border-secondary",
-          // Auto-hide on scroll only at lg+; hiding the whole bar on mobile breaks touch/scroll on iOS
-          !isNavVisible && "lg:-translate-y-full",
+          // Auto-hide only with desktop navigation; keep the mobile menu accessible.
+          !isNavVisible && "xl:-translate-y-full",
           isDarkBgPage && !isScrolled && "text-background",
         )}
       >
@@ -115,12 +117,12 @@ export default function Nav() {
         </Link>
 
         {/* Desktop nav */}
-        <ul className="hidden lg:flex items-center gap-3">
+        <ul className="hidden xl:flex items-center gap-3">
           {navItems.map((item) => (
             <NavItem key={item.href} label={item.label} href={item.href} />
           ))}
         </ul>
-        <div className="hidden lg:block">
+        <div className="hidden xl:block">
           <Button
             variant="default"
             asChild
@@ -139,7 +141,7 @@ export default function Nav() {
           aria-controls={isOpen ? "mobile-nav-panel" : undefined}
           aria-label={isOpen ? "Close menu" : "Open menu"}
           onClick={() => setIsOpen((v) => !v)}
-          className="lg:hidden p-2 -m-2"
+          className="xl:hidden p-2 -m-2"
         >
           {isOpen ? <Xmark className="size-6" /> : <Menu className="size-6" />}
         </button>
@@ -151,7 +153,7 @@ export default function Nav() {
           id="mobile-nav-panel"
           data-state="open"
           className={cn(
-            "fixed inset-x-0 top-0 z-[9999] bg-background px-10 pt-11 pb-8 shadow-lg border-b border-border",
+            "fixed inset-x-0 top-0 z-[9999] max-h-dvh overflow-y-auto bg-background px-10 pt-11 pb-8 shadow-lg border-b border-border",
             "animate-in fade-in-0 slide-in-from-top-4 duration-200",
           )}
         >
