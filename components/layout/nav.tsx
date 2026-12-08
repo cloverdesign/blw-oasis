@@ -13,7 +13,7 @@ const navItems = [
   { label: "Watch", href: "/watch" },
   { label: "Resources", href: "/resources" },
   { label: "Fellowships", href: "/fellowships" },
-  { label: "Thanksgiving Wall", href: "/thanksgiving" },
+  { label: "Grace Wall", href: "/grace" },
   { label: "Oasis Next", href: "/oasis-next" },
   { label: "Give", href: "/give" },
 ];
