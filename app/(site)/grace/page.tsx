@@ -11,9 +11,6 @@ export default function GracePage() {
       <section className="px-4 lg:px-10 py-8">
         <div className="flex flex-col gap-6 mb-8">
           <h1 className="font-heading text-4xl lg:text-6xl">Grace Wall</h1>
-          <p className="text-base lg:text-lg text-muted-foreground">
-            Join us in giving thanks for all God has done.
-          </p>
         </div>
         <iframe
           src="https://grace-wall.vercel.app"
