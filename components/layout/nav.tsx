@@ -14,7 +14,7 @@ const navItems = [
   { label: "Resources", href: "/resources" },
   { label: "Fellowships", href: "/fellowships" },
   { label: "Grace Wall", href: "/grace" },
-  { label: "Oasis Next", href: "/oasis-next" },
+  { label: "Oasis Next", href: "https://oasis-next.netlify.app" },
   { label: "Give", href: "/give" },
 ];
 
